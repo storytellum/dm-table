@@ -46,7 +46,6 @@ nav button:hover{color:var(--text-bright);background:transparent}
 nav button.on{color:var(--text-gold);border-bottom-color:var(--border-gold-bright);text-shadow:0 0 12px rgba(201,162,74,0.6);background:linear-gradient(0deg, rgba(201,162,74,0.15) 0%, transparent 100%)}
 
 .bar{overflow-x:auto;padding:8px 16px;background:rgba(20,16,14,0.6)}
-/* ФИКС: не перебиваем стили золотых и красных кнопок внутри .bar */
 .bar button:not(.p):not(.d){height:32px;padding:0 12px;font-size:10px;background:transparent;border:1px solid var(--border-dim)}
 .bar button:not(.p):not(.d):hover{border-color:var(--border-gold)}
 
@@ -174,7 +173,7 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
   background: radial-gradient(circle at center, #1a1512 0%, #050403 100%);
   display: flex;
   cursor: grab;
-  padding: 20px 20px 20px 340px; /* Отступ под левую панель, чтобы карта не пряталась */
+  padding: 20px 20px 20px 340px;
   box-sizing: border-box;
 }
 .map-scroll:active { cursor: grabbing; }
@@ -191,18 +190,12 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
   user-select: none; -webkit-user-drag: none;
 }
 
-/* Левая панель — тёмная, без границы, плавно растворяется к правому краю */
 .map-sidebar-left {
   position: absolute; top: 0; bottom: 0; left: 0; z-index: 100;
   width: 320px; 
   padding: 22px 32px 22px 22px;
   display: flex; flex-direction: column;
-  background: linear-gradient(
-    90deg,
-    rgba(20,16,14,0.94) 0%,
-    rgba(20,16,14,0.82) 60%,
-    rgba(20,16,14,0.00) 100%
-  );
+  background: linear-gradient(90deg, rgba(20,16,14,0.94) 0%, rgba(20,16,14,0.82) 60%, rgba(20,16,14,0.00) 100%);
   backdrop-filter: blur(14px) saturate(120%);
   -webkit-backdrop-filter: blur(14px) saturate(120%);
   border: none;
@@ -210,18 +203,12 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
   mask-image: linear-gradient(90deg,#000 0%,#000 80%,transparent 100%);
 }
 
-/* Правая панель — выезжает только при выборе заметки */
 .map-sidebar-right {
   position: absolute; top: 0; bottom: 0; right: 0; z-index: 110;
   width: 360px;
   padding: 22px 22px 22px 32px;
   display: flex; flex-direction: column;
-  background: linear-gradient(
-    270deg,
-    rgba(20,16,14,0.94) 0%,
-    rgba(20,16,14,0.82) 60%,
-    rgba(20,16,14,0.00) 100%
-  );
+  background: linear-gradient(270deg, rgba(20,16,14,0.94) 0%, rgba(20,16,14,0.82) 60%, rgba(20,16,14,0.00) 100%);
   backdrop-filter: blur(14px) saturate(120%);
   -webkit-backdrop-filter: blur(14px) saturate(120%);
   border: none;
@@ -253,7 +240,7 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
   font-size: 20px;
   letter-spacing: .5px;
   text-shadow: 0 0 14px rgba(201,162,74,0.25);
-  flex: 1; /* Заголовок занимает свободное место */
+  flex: 1;
 }
 .map-panel-scroll {
   flex: 1; overflow-y: auto;
@@ -264,7 +251,7 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
 .pin:hover{transform:scale(1.15);border-color:var(--border-gold-bright);box-shadow:0 0 20px rgba(201,162,74,0.5);z-index:15}
 .pin .pl{position:absolute;top:40px;left:50%;transform:translateX(-50%);background:rgba(20,16,14,0.95);border:1px solid var(--border-gold);padding:4px 10px;border-radius:2px;font:12px var(--font-ui);white-space:nowrap;color:var(--text-gold);pointer-events:none}
 
-/* БЕСТИАРИЙ (Карточка) */
+/* БЕСТИАРИЙ */
 .mon-list-item{background:rgba(0,0,0,0.3);border:1px solid var(--border-dim);border-radius:2px;padding:12px;margin-bottom:10px;cursor:pointer;transition:all .2s}
 .mon-list-item:hover{border-color:var(--border-gold);background:var(--bg-hover)}
 .mon-list-item.on{border-color:var(--border-gold-bright);background:rgba(201,162,74,0.1);box-shadow:0 0 10px rgba(201,162,74,0.1)}
@@ -439,7 +426,6 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
   <div class="map-sidebar-left">
     <div class="map-panel-header">
       <b>Карты мира</b>
-      <!-- Кнопка "Расставлять метки" переехала сюда -->
       <button id="mp-edit" onclick="mapToggle()" style="height:24px; padding:0 8px; font-size:10px; flex-shrink:0">📍 Метки</button>
       <button class="p" onclick="tab('world');newArt()" style="height:24px;padding:0 8px;font-size:10px; flex-shrink:0">+</button>
     </div>
@@ -625,7 +611,6 @@ function rAll(){rSess();rPage();rTree();rTl();rAud();rExtra();rGraph();rMaps();i
 function tab(t){if(t!=='audio'&&typeof libStop==='function')libStop();if(editing&&t!=='dm')stopEdit();st.tab=t;localStorage.setItem('gm_tab',t);['dm','world','timeline','audio','bestiary','maps','graph'].forEach(x=>{$('t-'+x).classList.toggle('on',x===t);$('v-'+x).classList.toggle('hidden',x!==t)});if(t==='graph')rGraph();if(t==='maps')rMaps()}
 
 /* ---------- Экран мастера: главы ---------- */
-/* ФИКС: убраны стрелочки вверх/вниз, оставлен только drag-and-drop */
 function rSess(){$('sess').innerHTML=st.sess.map(s=>`<div class="si ${s.id===st.sid?'on':''}" draggable="true" data-id="${s.id}" onclick="goSess('${s.id}')"><span>${esc(s.title||'Без названия')}</span><span><button class="x" onclick="event.stopPropagation();delSess('${s.id}')">✖</button></span></div>`).join('')}
 let dragId=null;
 $('sess').addEventListener('dragstart',e=>{const i=e.target.closest('.si');if(!i)return;dragId=i.dataset.id;i.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragId)});
@@ -1289,19 +1274,75 @@ function rPins(){
   }).join('');
 }
 
-$('pins').addEventListener('click',e=>{
-  const pn=e.target.closest('.pin');
-  if(!pn||pinMoved)return;
-  const m=curMap();
-  const p=(m.pins||[]).find(x=>x.id===pn.dataset.id);
-  if(!p)return;
+// --- Панорамирование и клики на карте ---
+const mapScroll = document.getElementById('map-scroll');
+if (mapScroll) {
+  let isMapPanning = false;
+  let mapStartX, mapStartY, mapStartScrollLeft, mapStartScrollTop;
+  let mapMoved = false;
 
-  if(mapEdit) {
+  mapScroll.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.pin')) return; // Пин обрабатывает себя сам
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    
+    isMapPanning = true;
+    mapMoved = false;
+    mapStartX = e.clientX;
+    mapStartY = e.clientY;
+    mapStartScrollLeft = mapScroll.scrollLeft;
+    mapStartScrollTop = mapScroll.scrollTop;
+    mapScroll.style.cursor = 'grabbing';
+    mapScroll.setPointerCapture(e.pointerId);
+  });
+
+  mapScroll.addEventListener('pointermove', (e) => {
+    if (!isMapPanning) return;
+    const dx = e.clientX - mapStartX;
+    const dy = e.clientY - mapStartY;
+    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) mapMoved = true;
+    
+    if (mapMoved) {
+      mapScroll.scrollLeft = mapStartScrollLeft - dx;
+      mapScroll.scrollTop = mapStartScrollTop - dy;
+    }
+  });
+
+  mapScroll.addEventListener('pointerup', (e) => {
+    if (!isMapPanning) return;
+    isMapPanning = false;
+    mapScroll.style.cursor = mapEdit ? 'crosshair' : 'grab';
+    mapScroll.releasePointerCapture(e.pointerId);
+    
+    if (!mapMoved) {
+      // Это был клик по карте
+      if (mapEdit) {
+        const img = $('mapimg'), r = img.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * 100;
+        const y = ((e.clientY - r.top) / r.height) * 100;
+        pinModal(null, x, y);
+      }
+    }
+    setTimeout(() => { mapMoved = false; }, 50);
+  });
+}
+
+// --- Клики по пинам ---
+$('pins').addEventListener('click', e => {
+  const pn = e.target.closest('.pin');
+  if (!pn) return;
+  
+  // Если было перетаскивание, игнорируем клик
+  if (pinMoved) return;
+  
+  const m = curMap();
+  const p = (m.pins || []).find(x => x.id === pn.dataset.id);
+  if (!p) return;
+
+  if (mapEdit) {
     pinModal(p.id);
   } else {
     const ent = p.eid && byId(p.eid);
     $('mp-title').textContent = p.label || (ent ? ent.title : 'Метка');
-    
     if(ent) {
       $('mp-desc').innerHTML = `
         ${ent.summary ? `<p>${esc(ent.summary)}</p>` : '<p>Нет описания.</p>'}
@@ -1314,15 +1355,23 @@ $('pins').addEventListener('click',e=>{
   }
 });
 
-$('pins').addEventListener('pointerdown',e=>{
-  const pn=e.target.closest('.pin');if(!pn||!mapEdit)return;
-  e.stopPropagation();
+// --- Перетаскивание пинов ---
+$('pins').addEventListener('pointerdown', e => {
+  const pn = e.target.closest('.pin');
+  if (!pn) return;
+  
+  e.stopPropagation(); // Всегда останавливаем, чтобы карта не захватывала указатель
+  
+  if (!mapEdit) return; // Перетаскивать можно только в режиме редактирования
+  
   const map = curMap();
-  const p = (map.pins || []).find(x=>x.id===pn.dataset.id);
-  if(!p) return;
+  const p = (map.pins || []).find(x => x.id === pn.dataset.id);
+  if (!p) return;
+  
   const r = $('mapimg').getBoundingClientRect();
   pinMoved = false;
   pn.setPointerCapture(e.pointerId);
+  
   const mv = ev => {
     pinMoved = true;
     p.x = Math.max(0, Math.min(100, (ev.clientX - r.left) / r.width * 100));
@@ -1330,11 +1379,17 @@ $('pins').addEventListener('pointerdown',e=>{
     pn.style.left = p.x + '%';
     pn.style.top = p.y + '%';
   };
-  const up = () => {
+  
+  const up = ev => {
     pn.removeEventListener('pointermove', mv);
     pn.removeEventListener('pointerup', up);
-    if(pinMoved) { savePins(); setTimeout(() => { pinMoved = false; }, 50); }
+    try { pn.releasePointerCapture(ev.pointerId); } catch(err) {}
+    if (pinMoved) {
+      savePins();
+      setTimeout(() => { pinMoved = false; }, 50);
+    }
   };
+  
   pn.addEventListener('pointermove', mv);
   pn.addEventListener('pointerup', up);
 });
@@ -1389,74 +1444,6 @@ async function savePins(){
     }
     m.pins = m.pins;
   }catch(e){ toast(e.message,1); }
-}
-
-const mapScroll = document.getElementById('map-scroll');
-if (mapScroll) {
-  let isMapPanning = false;
-  let mapStartX, mapStartY, mapStartScrollLeft, mapStartScrollTop;
-  let mapMoved = false;
-
-  mapScroll.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('.pin')) return;
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
-    isMapPanning = true;
-    mapMoved = false;
-    mapStartX = e.clientX;
-    mapStartY = e.clientY;
-    mapStartScrollLeft = mapScroll.scrollLeft;
-    mapStartScrollTop = mapScroll.scrollTop;
-    mapScroll.setPointerCapture(e.pointerId);
-    mapScroll.style.cursor = 'grabbing';
-  });
-
-  mapScroll.addEventListener('pointermove', (e) => {
-    if (!isMapPanning) return;
-    const dx = e.clientX - mapStartX;
-    const dy = e.clientY - mapStartY;
-    if (Math.abs(dx) > 10 || Math.abs(dy) > 10) mapMoved = true; // Увеличен порог
-    mapScroll.scrollLeft = mapStartScrollLeft - dx;
-    mapScroll.scrollTop = mapStartScrollTop - dy;
-  });
-
-  mapScroll.addEventListener('pointerup', (e) => {
-    if (!isMapPanning) return;
-    isMapPanning = false;
-    mapScroll.releasePointerCapture(e.pointerId);
-    mapScroll.style.cursor = mapEdit ? 'crosshair' : 'grab';
-    if (mapMoved) setTimeout(() => { mapMoved = false; }, 100);
-  });
-
-  $('mapbox').addEventListener('click', (e) => {
-    if (mapMoved) return;
-    if (!mapEdit || e.target.closest('.pin')) return;
-    const img = $('mapimg'), r = img.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width) * 100, y = ((e.clientY - r.top) / r.height) * 100;
-    pinModal(null, x, y);
-  });
-
-  mapScroll.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    const zoomIntensity = 0.05;
-    const wheel = e.deltaY < 0 ? 1 : -1;
-    const zoom = Math.exp(wheel * zoomIntensity);
-    let newZoom = mapZ * zoom;
-    newZoom = Math.max(0.25, Math.min(4, newZoom));
-    
-    const rect = mapScroll.getBoundingClientRect();
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    
-    const scrollX = mapScroll.scrollLeft;
-    const scrollY = mapScroll.scrollTop;
-    
-    const ratio = newZoom / mapZ;
-    mapZ = newZoom;
-    $('mapbox').style.width = (mapZ * 100) + '%';
-    
-    mapScroll.scrollLeft = (scrollX + mouseX) * ratio - mouseX;
-    mapScroll.scrollTop = (scrollY + mouseY) * ratio - mouseY;
-  }, { passive: false });
 }
 
 document.querySelectorAll('.panel h4').forEach(h=>{
