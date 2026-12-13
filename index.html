@@ -5,7 +5,6 @@
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
-/* ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ СТИЛЯ (Shadow of War) */
 :root {
   --bg-app: #0a0807;
   --bg-panel: #14100e;
@@ -26,7 +25,6 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}
 body{font-family:var(--font-ui);background:var(--bg-app);color:var(--text-main);display:flex;flex-direction:column;height:100dvh}
 
-/* КНОПКИ И ИНПУТЫ */
 button,select,input,textarea{background:rgba(0,0,0,0.4);color:var(--text-bright);border:1px solid var(--border-dim);border-radius:2px;padding:0 12px;font:inherit;height:38px;outline:none;transition:all .2s}
 textarea{padding:10px;height:auto;width:100%;resize:vertical;font-family:var(--font-body);font-size:16px}
 input:focus,textarea:focus,select:focus{border-color:var(--border-gold-bright);box-shadow:0 0 10px rgba(201,162,74,0.15)}
@@ -37,7 +35,6 @@ button:hover{background:rgba(201,162,74,0.1);border-color:var(--border-gold);col
 .x{background:transparent;border:none;color:var(--text-main);padding:0 6px;height:auto;font-size:16px}.x:hover{background:transparent;color:var(--text-gold);transform:scale(1.1)}
 .hidden{display:none!important}small{color:#7a6e63;font-family:var(--font-ui);font-size:12px}
 
-/* ШАПКА И НАВИГАЦИЯ */
 header,nav,.bar{display:flex;gap:8px;align-items:center;background:linear-gradient(180deg, #14100e 0%, #0a0807 100%);border-bottom:1px solid var(--border-dim);padding:8px 16px;flex-shrink:0;box-shadow:0 4px 15px rgba(0,0,0,0.5)}
 header{flex-wrap:wrap}.brand{font-weight:700;color:var(--text-gold);font-size:22px;display:flex;align-items:center;gap:10px;font-family:var(--font-title);letter-spacing:1px;text-shadow:0 0 10px rgba(201,162,74,0.3)}.brand img{height:36px;mix-blend-mode:screen}
 
@@ -48,13 +45,11 @@ nav button.on{color:var(--text-gold);border-bottom-color:var(--border-gold-brigh
 
 .bar{overflow-x:auto;padding:8px 16px;background:rgba(20,16,14,0.8)}.bar button{height:32px;padding:0 12px;font-size:11px;background:transparent;border:1px solid var(--border-dim)}.bar button:hover{border-color:var(--border-gold)}
 
-/* ОСНОВНЫЕ БЛОКИ */
 .views{flex:1;display:flex;min-height:0}.view{flex:1;display:flex;min-height:0;min-width:0}
 aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border-gold);display:flex;flex-direction:column;flex-shrink:0;min-height:0;box-shadow:2px 0 10px rgba(0,0,0,0.5)}
 .scroll{flex:1;overflow-y:auto;padding:12px;min-height:0}
 .col{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
 
-/* ТЕКСТОВЫЕ СТРАНИЦЫ (Пергамент) */
 .page{flex:1;overflow-y:auto;padding:40px 60px;background:#e8dcbf;font:20px/1.6 var(--font-body);color:#3a2a1c;outline:none;min-height:0;box-shadow:inset 0 0 100px rgba(90,50,20,0.15)}
 .page.edit{background:#ecdfc3;box-shadow:inset 0 0 100px rgba(90,50,20,0.2), inset 0 0 0 1px rgba(138,106,44,0.5)}
 .page h1,.page h2,.page h3,.page h4{font-family:var(--font-title);color:#5b2616;text-align:center;font-weight:700;margin:0 0 20px}
@@ -71,46 +66,39 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
 .page .fields{background:rgba(90,50,20,.06);border:1px solid #bba776;border-radius:4px;padding:12px 16px;margin:0 0 20px;font:15px var(--font-ui)}
 .page .secret{background:rgba(122,46,26,.08);border:1px solid #b07a60;border-radius:4px;padding:12px;color:#7a2e1a;font:14px var(--font-ui);margin-top:20px}
 
-/* СПИСКИ И КАРТОЧКИ */
 .si{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:2px;cursor:pointer;color:var(--text-main);font-size:14px;border-left:2px solid transparent;transition:all .2s;border-bottom:1px solid rgba(255,255,255,0.03)}
 .si:hover{background:var(--bg-hover);color:var(--text-bright)}
 .si.on{background:linear-gradient(90deg, rgba(201,162,74,0.15) 0%, transparent 100%);color:var(--text-gold);border-left-color:var(--border-gold-bright)}
 .si span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
 .si .x{opacity:0.4}.si:hover .x{opacity:1}
 
-/* БОКОВАЯ ПАНЕЛЬ */
 .side{position:fixed;top:0;right:0;bottom:0;width:400px;z-index:1500;background:var(--bg-panel);border-left:1px solid var(--border-gold);overflow-y:auto;box-shadow:-15px 0 40px rgba(0,0,0,0.8);animation:slideIn .3s ease}
 .side .bar{background:rgba(0,0,0,0.3);border-bottom:1px solid var(--border-gold)}
 .side .in{padding:24px}.side h3{color:var(--text-gold);margin:0;font-family:var(--font-title);font-size:24px}
 
-/* ДЕРЕВО */
 .tree ul{list-style:none;margin:0;padding-left:14px}.tree ul.r{padding-left:0}.tree li ul{display:none}.tree li ul.open{display:block}
 .tg{display:inline-block;width:16px;cursor:pointer;color:var(--border-gold);font-size:10px;transition:transform .2s;opacity:0.7}.tg.open{transform:rotate(90deg);opacity:1}.tg.e{visibility:hidden}
 .tl{cursor:pointer;padding:4px 8px;border-radius:2px;display:inline-block;font-size:14px;color:var(--text-main);transition:all .2s}.tl:hover{color:var(--text-bright);background:var(--bg-hover)}.tl.on{color:var(--text-gold);font-weight:700;background:rgba(201,162,74,0.1)}
 .th{font-size:11px;font-weight:700;color:var(--border-gold);text-transform:uppercase;letter-spacing:2px;margin:20px 0 8px;display:flex;align-items:center;gap:8px}
 .th::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border-gold),transparent)}
 
-/* МОДАЛЬНЫЕ ОКНА */
 #modal{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;z-index:2000;padding:20px;backdrop-filter:blur(3px)}
 .box{background:linear-gradient(135deg, #1a1512 0%, #0d0a09 100%);border:1px solid var(--border-gold);border-radius:4px;padding:30px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.05) inset;animation:pop .2s ease}
 .box h3{margin:0 0 20px;color:var(--text-gold);font-family:var(--font-title);font-size:26px;text-align:center}
 .box h3::after{content:'';display:block;height:16px;margin:10px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='16' viewBox='0 0 240 16'%3E%3Cpath d='M4 8H96M144 8H236' stroke='%23c9a24a' stroke-width='1' fill='none'/%3E%3Ccircle cx='100' cy='8' r='2' fill='%23c9a24a'/%3E%3Ccircle cx='140' cy='8' r='2' fill='%23c9a24a'/%3E%3Cpath d='M120 1l7 7-7 7-7-7z' fill='none' stroke='%23c9a24a'/%3E%3Cpath d='M120 5l3 3-3 3-3-3z' fill='%23c9a24a'/%3E%3C/svg%3E") center/240px 16px no-repeat}
 .foot{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}
 
-/* СПИСКИ ВЫБОРА */
 .list{max-height:250px;overflow-y:auto;background:rgba(0,0,0,0.3);border:1px solid var(--border-dim);border-radius:2px;margin-top:12px}
 .opt{padding:12px 16px;cursor:pointer;border-bottom:1px solid var(--border-dim);transition:all .2s;display:flex;align-items:center;gap:10px;font-size:15px}
 .opt:hover{background:var(--bg-hover);color:var(--text-bright)}
 .opt.on{background:rgba(201,162,74,0.15);border-left:3px solid var(--border-gold-bright);color:var(--text-gold)}
 
-/* ВКЛАДКИ И СЕТКИ */
 .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:15px}.tabs button{height:32px;font-size:12px;padding:0 12px;background:transparent;border:1px solid var(--border-dim);color:var(--text-main);border-radius:2px}
 .tabs button.on{background:var(--border-gold);color:#0a0807;border-color:var(--border-gold);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(46px, 1fr));gap:6px;max-height:320px;overflow-y:auto;padding:10px;background:rgba(0,0,0,0.2);border:1px solid var(--border-dim);border-radius:4px;}
 .grid button{font-size:24px;height:46px;padding:0;background:transparent;border:1px solid transparent;display:flex;align-items:center;justify-content:center;transition:all .1s;border-radius:2px;color:var(--text-main)}
 .grid button:hover{background:rgba(201,162,74,0.15);border-color:var(--border-gold);transform:scale(1.1);color:var(--text-gold);z-index:2}
 
-/* ПАНЕЛИ (Бой, Микшер) */
 .panel{position:fixed;bottom:20px;width:340px;background:rgba(20,16,14,0.95);border:1px solid var(--border-gold);border-radius:4px;padding:16px;z-index:1600;display:flex;flex-direction:column;gap:10px;box-shadow:0 15px 40px rgba(0,0,0,0.9);backdrop-filter:blur(5px)}
 #mixer{left:20px}#combat{right:20px;width:400px}
 .panel h4{cursor:grab;user-select:none;touch-action:none;margin:0;color:var(--text-gold);display:flex;justify-content:space-between;align-items:center;font-family:var(--font-title);font-size:18px;border-bottom:1px solid var(--border-dim);padding-bottom:8px}
@@ -120,12 +108,10 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
 .row button{height:26px;padding:0 8px;border:none;background:transparent;color:var(--text-main)}.row button:hover{color:var(--text-gold)}
 .row.on{border-color:var(--border-gold-bright);background:rgba(201,162,74,0.1);color:var(--text-gold);font-weight:700}
 
-/* УВЕДОМЛЕНИЯ */
 #toasts{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px}
 .toast{background:rgba(20,16,14,0.95);border:1px solid var(--border-gold);border-left:4px solid var(--border-gold);padding:12px 20px;border-radius:2px;font-size:14px;color:var(--text-bright);box-shadow:0 10px 30px rgba(0,0,0,0.7);animation:slideIn .2s ease}
 .toast.err{border-color:var(--accent-red);border-left-color:#ff8fa3;color:#ff8fa3}
 
-/* ВХОД В АККАУНТ */
 #auth{position:fixed;inset:0;background:radial-gradient(circle at center, #1a1512 0%, #0a0807 100%);display:flex;align-items:center;justify-content:center;z-index:9000;padding:20px}
 #auth .box{max-width:360px;display:flex;flex-direction:column;gap:15px;border:none;background:transparent;box-shadow:none}
 #auth h3{font-size:28px;text-align:center;margin-bottom:20px}
@@ -135,7 +121,6 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
 #auth small{cursor:pointer;transition:color .2s;margin-top:10px}
 #auth small:hover{color:var(--text-gold)}
 
-/* ИНИЦИАТИВА (БОЙ) */
 .crow,.chead{display:grid;grid-template-columns:1fr 50px 50px 90px 24px;gap:6px;align-items:center}
 .crow{background:rgba(0,0,0,0.3);border:1px solid var(--border-dim);border-radius:2px;padding:6px 8px;font-size:14px;transition:all .2s}
 .crow.on{border-color:var(--border-gold);background:rgba(201,162,74,0.1);box-shadow:0 0 10px rgba(201,162,74,0.1)}
@@ -149,12 +134,10 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
 .cadd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.cadd input{min-width:0;width:100%;height:36px;padding:0 8px}
 .cadd button{grid-column:span 2;height:36px}
 
-/* МЕНЮ И ПОДСКАЗКИ */
 #ddm{min-width:200px;overflow:hidden;background:#1a1512;border:1px solid var(--border-gold);box-shadow:0 10px 30px rgba(0,0,0,0.8)}
 #ddm div{padding:10px 16px;cursor:pointer;border-bottom:1px solid var(--border-dim);transition:all .2s}
 #ddm div:last-child{border:none}#ddm div:hover{background:rgba(201,162,74,0.1);color:var(--text-gold)}
 
-/* ГРАФ И КАРТЫ */
 #graph-area{flex:1;background:radial-gradient(circle at center, #14100e 0%, #050403 100%);position:relative;overflow:hidden;cursor:grab}
 #graph-canvas{position:absolute;width:5000px;height:5000px;transform-origin:0 0}
 #graph-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -167,7 +150,6 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
 .map-scroll{flex:1;overflow:auto;background:radial-gradient(circle, #14100e 0%, #050403 100%);padding:20px;cursor:grab}
 .map-scroll:active{cursor:grabbing}
 
-/* БЕСТИАРИЙ (Карточка) */
 .mon-list-item{background:rgba(0,0,0,0.3);border:1px solid var(--border-dim);border-radius:2px;padding:12px;margin-bottom:10px;cursor:pointer;transition:all .2s}
 .mon-list-item:hover{border-color:var(--border-gold);background:var(--bg-hover)}
 .mon-list-item.on{border-color:var(--border-gold-bright);background:rgba(201,162,74,0.1);box-shadow:0 0 10px rgba(201,162,74,0.1)}
@@ -176,7 +158,6 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
 .badge-cr{background:rgba(201,162,74,0.2);color:var(--border-gold-bright);font-size:11px;padding:2px 8px;border-radius:2px;font-weight:700;border:1px solid var(--border-gold)}
 .mon-list-item.on .badge-cr{background:var(--border-gold);color:#0a0807}
 
-/* СТАТЫ МОНСТРА */
 .sb{background:#e8dcbf;color:#3a2a1c;border-radius:4px;padding:30px 40px;box-shadow:inset 0 0 100px rgba(90,50,20,0.15)}
 .sb h1{font-size:36px;color:#5b2616;border-bottom:2px solid #7a2e1a;padding-bottom:10px;margin-bottom:15px;text-align:left}
 .sb h1::after{display:none}
@@ -187,13 +168,11 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
 .sba>div{background:rgba(90,50,20,.06);padding:12px;border-radius:4px;border:1px solid rgba(138,106,44,.2)}
 .mon-img{max-width:100%;max-height:450px;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 4px 10px rgba(0,0,0,.3))}
 
-/* ЗАГРУЗКА КАРТИНКИ */
 .img-upload-area{display:flex;flex-direction:column;gap:10px;background:rgba(0,0,0,0.3);border:1px dashed var(--border-dim);border-radius:4px;padding:20px;align-items:center;justify-content:center;text-align:center;cursor:pointer;position:relative;min-height:120px;transition:all .2s}
 .img-upload-area:hover{border-color:var(--border-gold);background:rgba(201,162,74,0.05)}
 .img-upload-area img{max-height:140px;max-width:100%;border-radius:4px;object-fit:contain;border:1px solid var(--border-gold)}
 .img-upload-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;height:100%}
 
-/* ПРОЧЕЕ */
 .pic{max-width:100%;max-height:240px;border-radius:4px;border:1px solid var(--border-gold);cursor:zoom-in;display:block;margin:0 0 16px;box-shadow:0 4px 15px rgba(0,0,0,0.5)}
 .pin{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:rgba(20,16,14,0.9);border:2px solid var(--border-gold);display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;box-shadow:0 4px 15px rgba(0,0,0,0.8);font-size:18px;line-height:1;transition:all .2s}
 .pin:hover{transform:scale(1.15);border-color:var(--border-gold-bright);box-shadow:0 0 20px rgba(201,162,74,0.5);z-index:15}
@@ -461,14 +440,46 @@ async function loadCamps(t){try{const c=await api('/rest/v1/campaigns?select=*&o
 $('camp').onchange=async e=>{await stopEdit();st.cid=e.target.value||null;localStorage.setItem('gm_cid',st.cid||'');st.sid=null;st.wid=null;await loadAll();tab(st.tab)};
 $('newC').onclick=()=>ask2('Название кампании:','',async n=>{if(!n.trim())return;try{const r=await api('/rest/v1/campaigns','POST',[{name:n.trim()}]);localStorage.setItem('gm_cid',r[0].id);await loadCamps(st.tab)}catch(e){toast(e.message,1)}});
 $('delC').onclick=()=>{const o=$('camp').selectedOptions[0];if(!st.cid)return;ask(`Удалить кампанию «${o.textContent}»?\nВСЁ внутри (главы, статьи, музыка) будет стёрто навсегда.`,async()=>{try{await api(`/rest/v1/campaigns?id=eq.${st.cid}`,'DELETE');localStorage.removeItem('gm_cid');await loadCamps(st.tab)}catch(e){toast(e.message,1)}})};
-async function loadAll(){if(!st.cid){st.ents=[];st.links=[];st.evs=[];st.aud=[];st.sess=[];st.mon=[];st.maps=[];rAll();return}
- const q=t=>api(`/rest/v1/${t}?campaign_id=eq.${st.cid}&select=*`);
- let miss=0;try{const [e,l,v,a,s,mo,mp]=await Promise.all([q('entities'),q('entity_links').catch(()=>[]),q('events'),q('audio_tracks'),q('sessions'),q('monsters').catch(()=>{miss=1;return[]}),q('maps').catch(()=>{miss=1;return[]})]);
-  st.ents=e;st.links=l;st.mon=mo;st.maps=mp.map(x=>({...x,pins:x.pins||[]}));st.evs=v.sort((x,y)=>(x.order_index||0)-(y.order_index||0));st.aud=a.sort((x,y)=>x.name.localeCompare(y.name,'ru'));
-  st.sess=s.sort((x,y)=>(x.order_index||0)-(y.order_index||0)||(x.created_at||'').localeCompare(y.created_at||''));
-  if(!st.sess.length){const r=await api('/rest/v1/sessions','POST',[{campaign_id:st.cid,title:'Вступление',content:'<h1>Вступление</h1><p>Добро пожаловать в вашу кампанию.</p>',order_index:0}]);st.sess=r}
-  if(!st.sess.find(x=>x.id===st.sid)){const sv=localStorage.getItem('gm_sid');st.sid=st.sess.find(x=>x.id===sv)?sv:st.sess[0].id}
-  rAll()}catch(x){toast(x.message,1)}}
+
+async function loadAll(){
+  if(!st.cid){st.ents=[];st.links=[];st.evs=[];st.aud=[];st.sess=[];st.mon=[];st.maps=[];rAll();return}
+  const q=t=>api(`/rest/v1/${t}?campaign_id=eq.${st.cid}&select=*`);
+  let missMon=0, missMaps=0;
+  try{
+    const [e,l,v,a,s,mo,mp]=await Promise.all([
+      q('entities'),
+      q('entity_links').catch(()=>[]),
+      q('events'),
+      q('audio_tracks'),
+      q('sessions'),
+      q('monsters').catch(()=>{missMon=1;return[]}),
+      q('maps').catch(()=>{missMaps=1;return[]})
+    ]);
+    
+    st.ents=e;
+    st.links=l;
+    st.mon=mo;
+    // Если старая таблица maps вернула данные - используем их, иначе []
+    st.maps=mp.map(x=>({...x,pins:x.pins||[]}));
+    
+    if(missMon||missMaps) toast('Внимание: в базе не хватает таблиц monsters или maps. Выполните SQL из инструкции.',1);
+    
+    st.evs=v.sort((x,y)=>(x.order_index||0)-(y.order_index||0));
+    st.aud=a.sort((x,y)=>x.name.localeCompare(y.name,'ru'));
+    st.sess=s.sort((x,y)=>(x.order_index||0)-(y.order_index||0)||(x.created_at||'').localeCompare(y.created_at||''));
+    
+    if(!st.sess.length){
+      const r=await api('/rest/v1/sessions','POST',[{campaign_id:st.cid,title:'Вступление',content:'<h1>Вступление</h1><p>Добро пожаловать в вашу кампанию.</p>',order_index:0}]);
+      st.sess=r;
+    }
+    if(!st.sess.find(x=>x.id===st.sid)){
+      const sv=localStorage.getItem('gm_sid');
+      st.sid=st.sess.find(x=>x.id===sv)?sv:st.sess[0].id;
+    }
+    rAll();
+  }catch(x){toast(x.message,1)}
+}
+
 function rAll(){rSess();rPage();rTree();rTl();rAud();rExtra();rGraph();rMaps();if(st.wid&&byId(st.wid))openArt(st.wid);else{st.wid=null;$('w-art').classList.add('hidden');$('w-edit').classList.add('hidden');$('w-empty').classList.remove('hidden')}}
 function tab(t){if(t!=='audio'&&typeof libStop==='function')libStop();if(editing&&t!=='dm')stopEdit();st.tab=t;localStorage.setItem('gm_tab',t);['dm','world','timeline','audio','bestiary','maps','graph'].forEach(x=>{$('t-'+x).classList.toggle('on',x===t);$('v-'+x).classList.toggle('hidden',x!==t)});if(t==='graph')rGraph();if(t==='maps')rMaps()}
 
@@ -891,13 +902,7 @@ document.addEventListener('keydown',e=>{const m=e.ctrlKey||e.metaKey;if(m&&e.key
 window.addEventListener('beforeunload',e=>{if(editing){e.preventDefault();e.returnValue=''}});
 
 /* ---------- Иконки UI ---------- */
-const EMO={'📜':'scroll-unfurled','🌍':'earth-america','⏳':'hourglass','🎵':'musical-notes','🔍':'magnifying-glass','⚔️':'crossed-swords','⚙️':'cog','🗑️':'trash-can','✏️':'quill-ink','🔗':'chained-heart','🎛️':'speaker','📚':'bookshelf','🛡️':'shield','💀':'death-skull','📍':'position-marker','🧙':'wizard-face','💎':'gem-pendant','📝':'notebook','🐉':'dragon-head-lorc','🗺️':'treasure-map','🗡️':'broadsword','🕸️':'spider-web'};
-const EK={};Object.keys(EMO).forEach(k=>EK[k.replace(/\uFE0F/g,'')]=EMO[k]);
-const EMOg=new RegExp('('+Object.keys(EK).join('|')+')\uFE0F?','g'),SKIP='.page,[contenteditable=true],textarea,input,select,option,script,style,.grid';
-function iconify(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),hit=[];while(w.nextNode()){const n=w.currentNode;EMOg.lastIndex=0;if(EMOg.test(n.nodeValue)&&!(n.parentElement&&n.parentElement.closest(SKIP)))hit.push(n)}
- hit.forEach(n=>{const f=document.createDocumentFragment(),v=n.nodeValue;let last=0;EMOg.lastIndex=0;v.replace(EMOg,(m,k,off)=>{f.append(v.slice(last,off));const t=document.createElement('span');t.innerHTML=gi(EK[k],1);f.append(t.firstChild);last=off+m.length;return m});f.append(v.slice(last));n.replaceWith(f)})}
-let obsOn=false;new MutationObserver(ms=>{if(obsOn)return;obsOn=true;ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)iconify(n)}));obsOn=false}).observe(document.body,{childList:true,subtree:true});
-iconify(document.body);
+// Функция iconify удалена, чтобы не было конфликтов с эмодзи.
 
 /* ---------- Бестиарий ---------- */
 const PX=()=>localStorage.getItem('gm_proxy')||'';
@@ -1061,27 +1066,33 @@ async function saveMonForm(id){
 
 /* ---------- КАРТЫ ---------- */
 let mapEdit=false,mapZ=1,pinSel=null,pinEdit=null,pinXY=null,pinMoved=false;
-const curMap=()=>byId(st.mapid);
+const curMap=()=>st.ents.find(e=>e.id===st.mapid);
 
 function rMaps(){
-  const maps = st.ents.filter(e => e.is_map);
+  // Объединяем старые карты из таблицы maps и новые из entities (с флагом is_map)
+  const oldMaps = st.maps || [];
+  const newMaps = (st.ents || []).filter(e => e.is_map);
+  
+  const allMaps = [...newMaps, ...oldMaps.map(m => ({...m, is_map: true}))];
+
   const buildTree = (parentId) => {
-    const children = maps.filter(e => e.parent_id === parentId);
+    const children = allMaps.filter(e => e.parent_id === parentId);
     if (!children.length) return '';
     return '<ul class="r" style="padding-left:0">' + children.map(c => {
-      const hasChildren = maps.some(e => e.parent_id === c.id);
+      const hasChildren = allMaps.some(e => e.parent_id === c.id);
       return `<li><span class="tg ${hasChildren?'':'e'} open" onclick="tgl(this)">▶</span>
-        <span class="tl ${c.id===st.mapid?'on':''}" onclick="openMap('${c.id}')">${esc(c.title)}</span>
+        <span class="tl ${c.id===st.mapid?'on':''}" onclick="openMap('${c.id}')">${esc(c.title || c.name)}</span>
         ${hasChildren ? buildTree(c.id) : ''}</li>`;
     }).join('') + '</ul>';
   };
-  const roots = maps.filter(e => !e.parent_id || !maps.find(m => m.id === e.parent_id));
+
+  const roots = allMaps.filter(e => !e.parent_id || !allMaps.find(m => m.id === e.parent_id));
   
   if (roots.length) {
     $('maplist').innerHTML = roots.map(r => {
-      const hasChildren = maps.some(e => e.parent_id === r.id);
+      const hasChildren = allMaps.some(e => e.parent_id === r.id);
       return `<li><span class="tg ${hasChildren?'':'e'} open" onclick="tgl(this)">▶</span>
-        <span class="tl ${r.id===st.mapid?'on':''}" onclick="openMap('${r.id}')">${esc(r.title)}</span>
+        <span class="tl ${r.id===st.mapid?'on':''}" onclick="openMap('${r.id}')">${esc(r.title || r.name)}</span>
         ${hasChildren ? buildTree(r.id) : ''}</li>`;
     }).join('');
   } else {
@@ -1090,19 +1101,21 @@ function rMaps(){
 }
 
 function openMap(id){
-  const m = byId(id);
-  if(!m || !m.is_map) return;
+  // Ищем карту в сущностях или в старых картах
+  let m = st.ents.find(e=>e.id===id) || st.maps.find(x=>x.id===id);
+  if(!m) return;
+  
   st.mapid = id;
   mapEdit = false;
   mapZ = 1;
   $('mp-empty').classList.add('hidden');
   $('mp-view').classList.remove('hidden');
-  $('mp-title').textContent = m.title;
+  $('mp-title').textContent = m.title || m.name;
   $('mapimg').src = m.image_url;
   $('mapbox').style.width = '100%';
   
-  const parentMap = m.parent_id ? byId(m.parent_id) : null;
-  if (parentMap && parentMap.is_map) {
+  const parentMap = m.parent_id ? (st.ents.find(e=>e.id===m.parent_id) || st.maps.find(x=>x.id===m.parent_id)) : null;
+  if (parentMap) {
     $('mp-back').style.display = 'inline-block';
     $('mp-back').onclick = () => openMap(parentMap.id);
   } else {
@@ -1118,7 +1131,7 @@ function mapBtn(){const b=$('mp-edit');b.textContent=mapEdit?'Готово':'Р�
 function mapToggle(){mapEdit=!mapEdit;mapBtn()}
 
 function rPins(){
-  const m = curMap();
+  const m = st.ents.find(e=>e.id===st.mapid) || st.maps.find(x=>x.id===st.mapid);
   if(!m) return;
   const pins = m.pins || [];
   $('pins').innerHTML = pins.map(p => {
@@ -1127,7 +1140,7 @@ function rPins(){
   }).join('');
 }
 
-$('pins').addEventListener('click',e=>{const pn=e.target.closest('.pin');if(!pn||pinMoved)return;const p=(curMap().pins||[]).find(x=>x.id===pn.dataset.id);if(!p)return;if(mapEdit)pinModal(p.id);else if(p.eid&&byId(p.eid))openCard(p.eid);else toast(p.label||'Метка без карточки')});
+$('pins').addEventListener('click',e=>{const pn=e.target.closest('.pin');if(!pn||pinMoved)return;const m=curMap();const p=(m.pins||[]).find(x=>x.id===pn.dataset.id);if(!p)return;if(mapEdit)pinModal(p.id);else if(p.eid&&byId(p.eid))openCard(p.eid);else toast(p.label||'Метка без карточки')});
 $('pins').addEventListener('pointerdown',e=>{
   const pn=e.target.closest('.pin');if(!pn||!mapEdit)return;
   e.stopPropagation();
@@ -1192,7 +1205,11 @@ async function pinDel(){
 async function savePins(){
   const m = curMap();
   try{
-    await api(`/rest/v1/entities?id=eq.${m.id}`,'PATCH',{pins:m.pins});
+    if(m.is_map || st.ents.find(e=>e.id===m.id)) {
+      await api(`/rest/v1/entities?id=eq.${m.id}`,'PATCH',{pins:m.pins});
+    } else {
+      await api(`/rest/v1/maps?id=eq.${m.id}`,'PATCH',{pins:m.pins});
+    }
     m.pins = m.pins;
   }catch(e){ toast(e.message,1); }
 }
