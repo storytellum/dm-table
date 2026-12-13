@@ -45,7 +45,10 @@ nav button{background:none;border:none;border-bottom:2px solid transparent;borde
 nav button:hover{color:var(--text-bright);background:transparent}
 nav button.on{color:var(--text-gold);border-bottom-color:var(--border-gold-bright);text-shadow:0 0 12px rgba(201,162,74,0.6);background:linear-gradient(0deg, rgba(201,162,74,0.15) 0%, transparent 100%)}
 
-.bar{overflow-x:auto;padding:8px 16px;background:rgba(20,16,14,0.6)}.bar button{height:32px;padding:0 12px;font-size:10px;background:transparent;border:1px solid var(--border-dim)}.bar button:hover{border-color:var(--border-gold)}
+.bar{overflow-x:auto;padding:8px 16px;background:rgba(20,16,14,0.6)}
+/* ФИКС: не перебиваем стили золотых и красных кнопок внутри .bar */
+.bar button:not(.p):not(.d){height:32px;padding:0 12px;font-size:10px;background:transparent;border:1px solid var(--border-dim)}
+.bar button:not(.p):not(.d):hover{border-color:var(--border-gold)}
 
 /* ОСНОВНЫЕ БЛОКИ */
 .views{flex:1;display:flex;min-height:0; position:relative;}.view{flex:1;display:flex;min-height:0;min-width:0}
@@ -71,11 +74,11 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
 .page .secret{background:rgba(122,46,26,.08);border:1px solid #b07a60;border-radius:4px;padding:12px;color:#7a2e1a;font:14px var(--font-ui);margin-top:20px}
 
 /* СПИСКИ И КАРТОЧКИ */
-.si{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:2px;cursor:pointer;color:var(--text-main);font-size:14px;border-left:2px solid transparent;transition:all .2s;border-bottom:1px solid rgba(255,255,255,0.03)}
+.si{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:2px;cursor:grab;color:var(--text-main);font-size:14px;border-left:2px solid transparent;transition:all .2s;border-bottom:1px solid rgba(255,255,255,0.03)}
 .si:hover{background:var(--bg-hover);color:var(--text-bright)}
 .si.on{background:linear-gradient(90deg, rgba(201,162,74,0.15) 0%, transparent 100%);color:var(--text-gold);border-left-color:var(--border-gold-bright)}
 .si span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
-.si .x{opacity:0.4}.si:hover .x{opacity:1}
+.si .x{opacity:1; color:#7a6e63; transition:color .2s}.si .x:hover{color:var(--text-gold)}
 
 /* БОКОВАЯ ПАНЕЛЬ */
 .side{position:fixed;top:0;right:0;bottom:0;width:420px;z-index:1500;background:var(--bg-panel);border-left:1px solid var(--border-gold);overflow-y:auto;box-shadow:-15px 0 50px rgba(0,0,0,0.9);animation:slideIn .3s ease; backdrop-filter: blur(15px);}
@@ -188,13 +191,13 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
 /* Левая панель — тёмная, без границы, плавно растворяется к правому краю */
 .map-sidebar-left {
   position: absolute; top: 0; bottom: 0; left: 0; z-index: 100;
-  width: 320px;
+  width: 340px; /* Чуть шире, чтобы кнопки влезали */
   padding: 22px 32px 22px 22px;
   display: flex; flex-direction: column;
   background: linear-gradient(
     90deg,
     rgba(20,16,14,0.94) 0%,
-    rgba(20,16,14,0.82) 55%,
+    rgba(20,16,14,0.82) 60%,
     rgba(20,16,14,0.00) 100%
   );
   backdrop-filter: blur(14px) saturate(120%);
@@ -213,7 +216,7 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
   background: linear-gradient(
     270deg,
     rgba(20,16,14,0.94) 0%,
-    rgba(20,16,14,0.82) 55%,
+    rgba(20,16,14,0.82) 60%,
     rgba(20,16,14,0.00) 100%
   );
   backdrop-filter: blur(14px) saturate(120%);
@@ -239,6 +242,7 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
   border-bottom: 1px solid rgba(201,162,74,0.35);
   display: flex; justify-content: space-between; align-items: center;
   background: transparent;
+  gap: 8px;
 }
 .map-panel-header b {
   font-family: var(--font-title);
@@ -246,6 +250,7 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
   font-size: 20px;
   letter-spacing: .5px;
   text-shadow: 0 0 14px rgba(201,162,74,0.25);
+  flex: 1; /* Заголовок занимает свободное место */
 }
 .map-panel-scroll {
   flex: 1; overflow-y: auto;
@@ -266,7 +271,7 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
 .mon-list-item.on .badge-cr{background:var(--border-gold);color:#0a0807}
 
 /* СТАТЫ МОНСТРА */
-.sb{background:#e8dcbf;color:#3a2a1c;border-radius:4px;padding:40px 50px;box-shadow:inset 0 0 100px rgba(90,50,20,0.15); max-width: 900px; margin: 0 auto;}
+.sb{background:#e8dcbf;color:#3a2a1c;border-radius:4px;padding:30px 40px;box-shadow:inset 0 0 100px rgba(90,50,20,0.15); max-width: 1000px; width: 100%; margin: 20px auto;}
 .sb h1{font-size:36px;color:#5b2616;border-bottom:2px solid #7a2e1a;padding-bottom:10px;margin-bottom:15px;text-align:left}
 .sb h1::after{display:none}
 .sbh{font-size:22px;color:#7a2e1a;border-bottom:2px solid #7a2e1a;margin:25px 0 10px;font-variant:small-caps;display:flex;align-items:center;gap:8px;padding-bottom:4px;font-family:var(--font-title)}
@@ -413,7 +418,7 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
  </aside>
  <div class="col" style="background:#0a0807">
    <div id="m-empty" class="empty" style="margin:auto"><div style="font-size:56px;opacity:0.5">🐉</div><h3 style="color:var(--text-gold);font-family:var(--font-title);margin-top:20px">Бестиарий</h3><p>Выберите монстра слева или добавьте нового.</p></div>
-   <div id="m-view" class="col hidden"></div>
+   <div id="m-view" class="col hidden" style="overflow-y:auto; padding:20px;"></div>
  </div>
 </div>
 
@@ -430,7 +435,9 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
   <div class="map-sidebar-left">
     <div class="map-panel-header">
       <b>Карты мира</b>
-      <button class="p" onclick="tab('world');newArt()" style="height:24px;padding:0 8px;font-size:10px">+</button>
+      <!-- Кнопка "Расставлять метки" переехала сюда -->
+      <button id="mp-edit" onclick="mapToggle()" style="height:24px; padding:0 8px; font-size:10px; flex-shrink:0">Метки</button>
+      <button class="p" onclick="tab('world');newArt()" style="height:24px;padding:0 8px;font-size:10px; flex-shrink:0">+</button>
     </div>
     <div class="map-panel-scroll" id="maplist"></div>
   </div>
@@ -438,10 +445,8 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
   <!-- Плавающая правая панель (Заметки/Детали карты) -->
   <div class="map-sidebar-right" id="map-notes-panel">
     <div class="map-panel-header">
-      <b id="mp-title">Название карты</b>
+      <b id="mp-title">Название метки</b>
       <div style="display:flex; gap: 5px;">
-        <button id="mp-back" onclick="mapGoBack()" style="display:none; height:24px; padding:0 8px; font-size:10px">← Назад</button>
-        <button id="mp-edit" onclick="mapToggle()" style="height:24px; padding:0 8px; font-size:10px">Метки</button>
         <button class="x" onclick="$('map-notes-panel').classList.remove('on')">✖</button>
       </div>
     </div>
@@ -616,7 +621,8 @@ function rAll(){rSess();rPage();rTree();rTl();rAud();rExtra();rGraph();rMaps();i
 function tab(t){if(t!=='audio'&&typeof libStop==='function')libStop();if(editing&&t!=='dm')stopEdit();st.tab=t;localStorage.setItem('gm_tab',t);['dm','world','timeline','audio','bestiary','maps','graph'].forEach(x=>{$('t-'+x).classList.toggle('on',x===t);$('v-'+x).classList.toggle('hidden',x!==t)});if(t==='graph')rGraph();if(t==='maps')rMaps()}
 
 /* ---------- Экран мастера: главы ---------- */
-function rSess(){$('sess').innerHTML=st.sess.map(s=>`<div class="si ${s.id===st.sid?'on':''}" draggable="true" data-id="${s.id}" onclick="goSess('${s.id}')"><span>${esc(s.title||'Без названия')}</span><span><span class="mv"><button class="x" onclick="event.stopPropagation();moveSess('${s.id}',-1)">▲</button><button class="x" onclick="event.stopPropagation();moveSess('${s.id}',1)">▼</button></span><button class="x" onclick="event.stopPropagation();delSess('${s.id}')">✖</button></span></div>`).join('')}
+/* ФИКС: убраны стрелочки вверх/вниз, оставлен только drag-and-drop */
+function rSess(){$('sess').innerHTML=st.sess.map(s=>`<div class="si ${s.id===st.sid?'on':''}" draggable="true" data-id="${s.id}" onclick="goSess('${s.id}')"><span>${esc(s.title||'Без названия')}</span><span><button class="x" onclick="event.stopPropagation();delSess('${s.id}')">✖</button></span></div>`).join('')}
 let dragId=null;
 $('sess').addEventListener('dragstart',e=>{const i=e.target.closest('.si');if(!i)return;dragId=i.dataset.id;i.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragId)});
 $('sess').addEventListener('dragover',e=>{e.preventDefault();document.querySelectorAll('#sess .over').forEach(x=>x.classList.remove('over'));const i=e.target.closest('.si');if(i&&i.dataset.id!==dragId)i.classList.add('over')});
@@ -627,7 +633,6 @@ function rPage(){const s=st.sess.find(x=>x.id===st.sid),p=$('page');p.innerHTML=
 async function goSess(id){await stopEdit();st.sid=id;localStorage.setItem('gm_sid',id);rSess();rPage()}
 function newSess(){ask2('Название новой главы:','',async n=>{if(!n.trim())return;try{await stopEdit();const r=await api('/rest/v1/sessions','POST',[{campaign_id:st.cid,title:n.trim(),content:`<h1>${esc(n.trim())}</h1><p>Начните писать...</p>`,order_index:st.sess.length}]);st.sess.push(r[0]);goSess(r[0].id)}catch(e){toast(e.message,1)}})}
 function delSess(id){if(st.sess.length<2)return toast('Нельзя удалить единственную главу',1);ask('Удалить эту главу?',async()=>{try{await api(`/rest/v1/sessions?id=eq.${id}`,'DELETE');st.sess=st.sess.filter(s=>s.id!==id);if(st.sid===id)st.sid=st.sess[0].id;rSess();rPage()}catch(e){toast(e.message,1)}})}
-async function moveSess(id,d){const i=st.sess.findIndex(s=>s.id===id),j=i+d;if(j<0||j>=st.sess.length)return;[st.sess[i],st.sess[j]]=[st.sess[j],st.sess[i]];rSess();await saveOrder()}
 async function saveScript(quiet){const s=st.sess.find(x=>x.id===st.sid);if(!s)return;const h=$('page').innerHTML,t=document.createElement('div');t.innerHTML=h;const h1=t.querySelector('h1'),title=(h1&&h1.textContent.trim())||s.title||'Без названия';
  try{await api(`/rest/v1/sessions?id=eq.${s.id}`,'PATCH',{content:h,title});s.content=h;s.title=title;rSess();if(!quiet)toast('Сохранено')}catch(e){toast(e.message,1)}}
 async function stopEdit(){if(!editing)return;await saveScript(true);editing=false;clearInterval(timer);rPage()}
@@ -1098,8 +1103,8 @@ function showMon(){
  const AB=[['СИЛ','str'],['ЛОВ','dex'],['ТЕЛ','con'],['ИНТ','int'],['МДР','wis'],['ХАР','cha']],mod=x=>{const k=Math.floor((x-10)/2);return (k>=0?'+':'−')+Math.abs(k)},row=(l,x)=>x?`<div><b>${l}</b> ${esc(x)}</div>`:'';
  const ents=(t,a)=>a&&a.length?(t?`<h3 class="sbh">${t}</h3>`:'')+a.map(e=>`<p>${e.n?`<b><i>${esc(e.n)}.</i></b> `:''}${esc(e.t).replace(/\n/g,'<br>')}</p>`).join(''):'';
  v.innerHTML=`<div class="bar" style="padding:16px 24px;border-bottom:1px solid var(--border-gold)"><h2 style="margin:0;flex:1;color:var(--text-gold);font-size:28px;font-family:var(--font-title)">${esc(m.name)}</h2><input id="mn" type="number" min="1" max="30" value="1" title="Сколько штук" style="width:60px;height:34px;padding:0 8px"><button class="p" onclick="monToCombat('${m.id}')">+ В бой</button>${m.source_url?`<a href="${esc(m.source_url)}" target="_blank" rel="noopener" style="color:var(--text-gold);font-size:13px;margin-left:10px">Источник ↗</a>`:''}<button onclick="monEdit('${m.id}')" title="Редактировать">✏️</button><button class="d" onclick="delMon('${m.id}')">🗑️</button></div>
- <div class="page sb" style="padding:40px 50px">
-   <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:40px;">
+ <div class="page sb">
+   <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:30px;">
       <div style="flex:1;">
          <h1>${esc(m.name)}</h1>${d.eng?`<div class="sbe">${esc(d.eng)}</div>`:''}<div class="sbt">${esc(d.type||'')}</div>
          <div class="sbl"></div>
@@ -1244,20 +1249,12 @@ function openMap(id){
   mapEdit = false;
   mapZ = 1;
   $('map-scroll').style.display = 'flex';
-  $('map-notes-panel').classList.add('on');
+  $('map-notes-panel').classList.remove('on'); // ФИКС: не открываем правую панель сразу
   $('mp-title').textContent = m.title || m.name;
   $('mapimg').src = m.image_url;
   $('mapbox').style.width = '100%';
-  $('mp-desc').innerHTML = m.summary ? esc(m.summary) : (m.description ? esc(m.description) : 'Нет описания.');
+  $('mp-desc').innerHTML = '';
   
-  const parentMap = m.parent_id ? (st.ents.find(e=>e.id===m.parent_id) || st.maps.find(x=>x.id===m.parent_id)) : null;
-  if (parentMap) {
-    $('mp-back').style.display = 'inline-block';
-    $('mp-back').onclick = () => openMap(parentMap.id);
-  } else {
-    $('mp-back').style.display = 'none';
-  }
-
   rMaps();
   rPins();
   mapBtn();
@@ -1276,7 +1273,32 @@ function rPins(){
   }).join('');
 }
 
-$('pins').addEventListener('click',e=>{const pn=e.target.closest('.pin');if(!pn||pinMoved)return;const m=curMap();const p=(m.pins||[]).find(x=>x.id===pn.dataset.id);if(!p)return;if(mapEdit)pinModal(p.id);else if(p.eid&&byId(p.eid))openCard(p.eid);else toast(p.label||'Метка без карточки')});
+$('pins').addEventListener('click',e=>{
+  const pn=e.target.closest('.pin');
+  if(!pn||pinMoved)return;
+  const m=curMap();
+  const p=(m.pins||[]).find(x=>x.id===pn.dataset.id);
+  if(!p)return;
+
+  if(mapEdit) {
+    pinModal(p.id);
+  } else {
+    // ФИКС: Выводим информацию о метке в правую панель
+    const ent = p.eid && byId(p.eid);
+    $('mp-title').textContent = p.label || (ent ? ent.title : 'Метка');
+    
+    if(ent) {
+      $('mp-desc').innerHTML = `
+        ${ent.summary ? `<p>${esc(ent.summary)}</p>` : '<p>Нет описания.</p>'}
+        <button class="p" style="width:100%;margin-top:20px;height:40px" onclick="openCard('${ent.id}')">📖 Открыть карточку</button>
+      `;
+    } else {
+      $('mp-desc').innerHTML = '<p>Заметка без привязки к карточке.</p>';
+    }
+    $('map-notes-panel').classList.add('on');
+  }
+});
+
 $('pins').addEventListener('pointerdown',e=>{
   const pn=e.target.closest('.pin');if(!pn||!mapEdit)return;
   e.stopPropagation();
