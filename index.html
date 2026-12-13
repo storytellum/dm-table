@@ -163,25 +163,94 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
 .graph-node .n-title{font-size:13px;font-weight:700;color:var(--text-bright);margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%}
 .graph-node .n-type{font-size:10px;color:var(--border-gold);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
 
-/* СТИЛИ ДЛЯ КАРТ (Floating UI) */
+/* ===== СТИЛИ ДЛЯ КАРТ (Floating UI) ===== */
 #v-maps { position: relative; overflow: hidden; }
-.map-scroll { position: absolute; inset: 0; overflow: auto; background: radial-gradient(circle, #1a1512 0%, #050403 100%); display: flex; align-items: center; justify-content: center; cursor: grab; }
-.map-scroll:active { cursor: grabbing; }
-.mapbox { position: relative; line-height: 0; margin: auto; box-shadow: 0 20px 80px rgba(0,0,0,0.8); border: 1px solid var(--border-dim); }
-.mapbox img { width: 100%; display: block; user-select: none; -webkit-user-drag: none; }
-.map-sidebar-left, .map-sidebar-right {
-  position: absolute; top: 20px; bottom: 20px; z-index: 100;
-  background: rgba(20, 16, 14, 0.85); backdrop-filter: blur(12px);
-  border: 1px solid var(--border-gold); border-radius: 4px;
-  display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.8);
-  animation: fade .3s ease;
+
+.map-scroll {
+  position: absolute; inset: 0; overflow: auto;
+  background: radial-gradient(circle at center, #1a1512 0%, #050403 100%);
+  display: flex;
+  cursor: grab;
 }
-.map-sidebar-left { left: 20px; width: 300px; }
-.map-sidebar-right { right: 20px; width: 320px; display: none; }
-.map-sidebar-right.on { display: flex; }
-.map-panel-header { padding: 12px 16px; border-bottom: 1px solid var(--border-gold); display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.3); }
-.map-panel-header b { font-family: var(--font-title); color: var(--text-gold); font-size: 18px; }
-.map-panel-scroll { flex: 1; overflow-y: auto; padding: 12px; }
+.map-scroll:active { cursor: grabbing; }
+
+.mapbox {
+  position: relative; line-height: 0;
+  margin: auto;
+  box-shadow: 0 20px 80px rgba(0,0,0,0.8);
+  border: 1px solid rgba(45,34,29,0.4);
+}
+.mapbox img {
+  width: 100%; display: block;
+  user-select: none; -webkit-user-drag: none;
+}
+
+/* Левая панель — тёмная, без границы, плавно растворяется к правому краю */
+.map-sidebar-left {
+  position: absolute; top: 0; bottom: 0; left: 0; z-index: 100;
+  width: 320px;
+  padding: 22px 32px 22px 22px;
+  display: flex; flex-direction: column;
+  background: linear-gradient(
+    90deg,
+    rgba(20,16,14,0.94) 0%,
+    rgba(20,16,14,0.82) 55%,
+    rgba(20,16,14,0.00) 100%
+  );
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border: none;
+  -webkit-mask-image: linear-gradient(90deg,#000 0%,#000 80%,transparent 100%);
+  mask-image: linear-gradient(90deg,#000 0%,#000 80%,transparent 100%);
+}
+
+/* Правая панель — выезжает только при выборе заметки */
+.map-sidebar-right {
+  position: absolute; top: 0; bottom: 0; right: 0; z-index: 110;
+  width: 360px;
+  padding: 22px 22px 22px 32px;
+  display: flex; flex-direction: column;
+  background: linear-gradient(
+    270deg,
+    rgba(20,16,14,0.94) 0%,
+    rgba(20,16,14,0.82) 55%,
+    rgba(20,16,14,0.00) 100%
+  );
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border: none;
+  -webkit-mask-image: linear-gradient(270deg,#000 0%,#000 80%,transparent 100%);
+  mask-image: linear-gradient(270deg,#000 0%,#000 80%,transparent 100%);
+  transform: translateX(105%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform .35s cubic-bezier(.22,.61,.36,1), opacity .25s ease;
+}
+.map-sidebar-right.on {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.map-panel-header {
+  padding: 2px 0 12px 0;
+  border-bottom: 1px solid rgba(201,162,74,0.35);
+  display: flex; justify-content: space-between; align-items: center;
+  background: transparent;
+}
+.map-panel-header b {
+  font-family: var(--font-title);
+  color: var(--text-gold);
+  font-size: 20px;
+  letter-spacing: .5px;
+  text-shadow: 0 0 14px rgba(201,162,74,0.25);
+}
+.map-panel-scroll {
+  flex: 1; overflow-y: auto;
+  padding: 14px 4px 14px 0;
+}
 
 .pin{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:rgba(20,16,14,0.9);border:2px solid var(--border-gold);display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;box-shadow:0 4px 15px rgba(0,0,0,0.8);font-size:18px;line-height:1;transition:all .2s}
 .pin:hover{transform:scale(1.15);border-color:var(--border-gold-bright);box-shadow:0 0 20px rgba(201,162,74,0.5);z-index:15}
@@ -225,6 +294,18 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ===== ФИКС: game-icons были невидимы без этого класса ===== */
+.gi{
+  display:inline-block;
+  width:1.15em;
+  height:1.15em;
+  background:currentColor;
+  vertical-align:-0.15em;
+  flex-shrink:0;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+}
 
 @media(max-width:768px){
   .views,.view{flex-direction:column}
@@ -1360,6 +1441,11 @@ document.querySelectorAll('.panel h4').forEach(h=>{
   });
   if(!wide()) { p.style.left=''; p.style.top=''; p.style.right=''; p.style.bottom=''; }
 });
+
+/* Заглушка: в оригинале rExtra() вызывается из rAll(), но нигде не определена.
+   Без неё rAll падал бы в самом начале, и карты/граф/дерево не рендерились бы.
+   Если у вас была своя реализация — вставьте её здесь вместо этой заглушки. */
+function rExtra(){try{if(typeof rMon==='function')rMon()}catch(e){}}
 
 try{const sv=localStorage.getItem('gm_session');if(sv){S=JSON.parse(sv);start()}}catch(e){localStorage.removeItem('gm_session')}
 </script></body></html>
