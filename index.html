@@ -173,7 +173,7 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
   background: radial-gradient(circle at center, #1a1512 0%, #050403 100%);
   display: flex;
   cursor: grab;
-  padding: 20px 20px 20px 340px;
+  padding: 20px 20px 20px 340px; /* Отступ под левую панель */
   box-sizing: border-box;
 }
 .map-scroll:active { cursor: grabbing; }
@@ -190,30 +190,31 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
   user-select: none; -webkit-user-drag: none;
 }
 
+/* ФИКС: Поднимаем z-index панелей, чтобы они не пропадали при зуме */
+.map-sidebar-left, .map-sidebar-right {
+  z-index: 9999 !important; 
+}
+
 .map-sidebar-left {
-  position: absolute; top: 0; bottom: 0; left: 0; z-index: 100;
+  position: absolute; top: 0; bottom: 0; left: 0;
   width: 320px; 
   padding: 22px 32px 22px 22px;
   display: flex; flex-direction: column;
-  background: linear-gradient(90deg, rgba(20,16,14,0.94) 0%, rgba(20,16,14,0.82) 60%, rgba(20,16,14,0.00) 100%);
-  backdrop-filter: blur(14px) saturate(120%);
-  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  background: linear-gradient(90deg, rgba(20,16,14,0.98) 0%, rgba(20,16,14,0.9) 70%, rgba(20,16,14,0.00) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: none;
-  -webkit-mask-image: linear-gradient(90deg,#000 0%,#000 80%,transparent 100%);
-  mask-image: linear-gradient(90deg,#000 0%,#000 80%,transparent 100%);
 }
 
 .map-sidebar-right {
-  position: absolute; top: 0; bottom: 0; right: 0; z-index: 110;
+  position: absolute; top: 0; bottom: 0; right: 0;
   width: 360px;
   padding: 22px 22px 22px 32px;
   display: flex; flex-direction: column;
-  background: linear-gradient(270deg, rgba(20,16,14,0.94) 0%, rgba(20,16,14,0.82) 60%, rgba(20,16,14,0.00) 100%);
-  backdrop-filter: blur(14px) saturate(120%);
-  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  background: linear-gradient(270deg, rgba(20,16,14,0.98) 0%, rgba(20,16,14,0.9) 70%, rgba(20,16,14,0.00) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: none;
-  -webkit-mask-image: linear-gradient(270deg,#000 0%,#000 80%,transparent 100%);
-  mask-image: linear-gradient(270deg,#000 0%,#000 80%,transparent 100%);
   transform: translateX(105%);
   opacity: 0;
   visibility: hidden;
@@ -1198,7 +1199,7 @@ async function saveMonForm(id){
 
 /* ---------- КАРТЫ ---------- */
 let mapEdit=false,mapZ=1,pinSel=null,pinEdit=null,pinXY=null,pinMoved=false;
-const curMap=()=>st.ents.find(e=>e.id===st.mapid);
+const curMap=()=>st.ents.find(e=>e.id===st.mapid) || st.maps.find(m=>m.id===st.mapid);
 
 function rMaps(){
   const oldMaps = st.maps || [];
@@ -1324,6 +1325,33 @@ if (mapScroll) {
     }
     setTimeout(() => { mapMoved = false; }, 50);
   });
+
+  // ФИКС ЗУМА
+  mapScroll.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const zoomIntensity = 0.05;
+    const wheel = e.deltaY < 0 ? 1 : -1;
+    const zoom = Math.exp(wheel * zoomIntensity);
+    let newZoom = mapZ * zoom;
+    newZoom = Math.max(0.25, Math.min(5, newZoom));
+    
+    const rect = mapScroll.getBoundingClientRect();
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    
+    const scrollX = mapScroll.scrollLeft;
+    const scrollY = mapScroll.scrollTop;
+    
+    const ratio = newZoom / mapZ;
+    mapZ = newZoom;
+    
+    // Применяем зум к mapbox
+    $('mapbox').style.width = (mapZ * 100) + '%';
+    
+    // Корректируем скролл
+    mapScroll.scrollLeft = (scrollX + mouseX) * ratio - mouseX;
+    mapScroll.scrollTop = (scrollY + mouseY) * ratio - mouseY;
+  }, { passive: false });
 }
 
 // --- Клики по пинам ---
@@ -1436,13 +1464,13 @@ async function pinDel(){
 
 async function savePins(){
   const m = curMap();
+  if(!m) return;
   try{
-    if(m.is_map || st.ents.find(e=>e.id===m.id)) {
+    if(st.ents.find(e=>e.id===m.id) || m.is_map) {
       await api(`/rest/v1/entities?id=eq.${m.id}`,'PATCH',{pins:m.pins});
     } else {
       await api(`/rest/v1/maps?id=eq.${m.id}`,'PATCH',{pins:m.pins});
     }
-    m.pins = m.pins;
   }catch(e){ toast(e.message,1); }
 }
 
