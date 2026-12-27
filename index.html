@@ -173,7 +173,7 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
   background: radial-gradient(circle at center, #1a1512 0%, #050403 100%);
   display: flex;
   cursor: grab;
-  padding: 20px 20px 20px 340px; /* Отступ под левую панель */
+  padding: 20px 20px 20px 340px;
   box-sizing: border-box;
 }
 .map-scroll:active { cursor: grabbing; }
@@ -190,46 +190,62 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
   user-select: none; -webkit-user-drag: none;
 }
 
-/* ФИКС: Поднимаем z-index панелей, чтобы они не пропадали при зуме */
+/* ФИКС: z-index панелей + выносим размытие/маску на ::before, чтобы текст не был полупрозрачным */
 .map-sidebar-left, .map-sidebar-right {
-  z-index: 9999 !important; 
+  position: absolute; top: 0; bottom: 0;
+  display: flex; flex-direction: column;
+  border: none;
+  z-index: 9999 !important;
+}
+
+.map-sidebar-left > *,
+.map-sidebar-right > * {
+  position: relative;
+  z-index: 1;
+}
+
+.map-sidebar-left::before,
+.map-sidebar-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .map-sidebar-left {
-  position: absolute; top: 0; bottom: 0; left: 0;
+  left: 0;
   width: 340px; 
   padding: 22px 40px 22px 22px;
-  display: flex; flex-direction: column;
+}
+.map-sidebar-left::before {
   background: linear-gradient(90deg, 
     rgba(15,12,10,0.92) 0%, 
     rgba(15,12,10,0.65) 55%, 
     rgba(15,12,10,0.00) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: none;
   -webkit-mask-image: linear-gradient(90deg, black 0%, black 60%, transparent 100%);
   mask-image: linear-gradient(90deg, black 0%, black 60%, transparent 100%);
 }
 
 .map-sidebar-right {
-  position: absolute; top: 0; bottom: 0; right: 0;
+  right: 0;
   width: 380px;
   padding: 22px 22px 22px 40px;
-  display: flex; flex-direction: column;
-  background: linear-gradient(270deg, 
-    rgba(15,12,10,0.92) 0%, 
-    rgba(15,12,10,0.65) 55%, 
-    rgba(15,12,10,0.00) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: none;
-  -webkit-mask-image: linear-gradient(270deg, black 0%, black 60%, transparent 100%);
-  mask-image: linear-gradient(270deg, black 0%, black 60%, transparent 100%);
   transform: translateX(105%);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition: transform .35s cubic-bezier(.22,.61,.36,1), opacity .25s ease;
+}
+.map-sidebar-right::before {
+  background: linear-gradient(270deg, 
+    rgba(15,12,10,0.92) 0%, 
+    rgba(15,12,10,0.65) 55%, 
+    rgba(15,12,10,0.00) 100%);
+  -webkit-mask-image: linear-gradient(270deg, black 0%, black 60%, transparent 100%);
+  mask-image: linear-gradient(270deg, black 0%, black 60%, transparent 100%);
 }
 .map-sidebar-right.on {
   transform: translateX(0);
@@ -246,10 +262,9 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
   gap: 8px;
 }
 
-/* Делаем заголовки ярче и добавляем тень */
 .map-panel-header b {
   font-family: var(--font-title);
-  color: #f7e5b9; /* Более яркий золотой */
+  color: #f7e5b9;
   font-size: 20px;
   letter-spacing: .5px;
   text-shadow: 0 2px 5px rgba(0,0,0,0.9), 0 0 10px rgba(0,0,0,0.6);
@@ -261,21 +276,18 @@ aside{width:280px;background:var(--bg-panel);border-right:1px solid var(--border
   padding: 14px 4px 14px 0;
 }
 
-/* Делаем текст в списке карт и описании более читаемым */
+/* Текст в списке карт и описании — полностью непрозрачный и с тенью */
 .map-sidebar-left .tl, .map-sidebar-right #mp-desc, .map-sidebar-right #mp-title {
-  text-shadow: 0 2px 4px rgba(0,0,0,0.9), 0 0 8px rgba(0,0,0,0.7);
-}
-.map-sidebar-left .tl {
-  color: #d1c7b8; /* Слегка ярче обычного текста */
+  color: #f0e6d2;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.85);
 }
 .map-sidebar-left .tl.on {
   color: #f7e5b9;
 }
 
-/* Делаем кнопки более контрастными */
 .map-sidebar-left button, .map-sidebar-right button {
   box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-  background: rgba(10, 8, 7, 0.85); /* Более плотный фон */
+  background: rgba(10, 8, 7, 0.85);
   backdrop-filter: blur(4px);
 }
 .map-sidebar-left button:hover, .map-sidebar-right button:hover {
