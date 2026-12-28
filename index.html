@@ -1556,4 +1556,126 @@ document.querySelectorAll('.panel h4').forEach(h=>{
 function rExtra(){try{if(typeof rMon==='function')rMon()}catch(e){}}
 
 try{const sv=localStorage.getItem('gm_session');if(sv){S=JSON.parse(sv);start()}}catch(e){localStorage.removeItem('gm_session')}
+</script>
+<script>
+(function(){
+  // --- 1. CSS-фикс: возвращаем золотой вид кнопкам .p внутри панелей карт ---
+  const style = document.createElement('style');
+  style.textContent = `
+    .map-sidebar-left button.p, .map-sidebar-right button.p {
+      background: linear-gradient(180deg, #c9a24a 0%, #8a6a2c 100%) !important;
+      color: #0a0807 !important;
+      border: none !important;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .map-sidebar-left button.p:hover, .map-sidebar-right button.p:hover {
+      background: linear-gradient(180deg, #d8b55e 0%, #c9a24a 100%) !important;
+      color: #000 !important;
+      box-shadow: 0 0 15px rgba(201,162,74,0.4) !important;
+    }
+    .map-sidebar-left button.d, .map-sidebar-right button.d {
+      background: rgba(122,46,26,0.55) !important;
+      color: #ff8fa3 !important;
+      border: 1px solid #7a2e1a !important;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .map-sidebar-left button.d:hover, .map-sidebar-right button.d:hover {
+      background: #7a2e1a !important;
+      color: #fff !important;
+    }
+  `;
+  document.head.appendChild(style);
+
+  // --- 2. Функции ---
+  window.deleteMap = function(){
+    const m = (typeof curMap === 'function') ? curMap() : null;
+    if(!m) return toast('Сначала выберите карту в списке слева', 1);
+    const title = m.title || m.name || 'Карта';
+    ask(`Удалить карту «${title}»?\n\nЕсли это статья из раздела «Мир», она останется там, но перестанет быть картой.`, async()=>{
+      try{
+        const isEntity = !!st.ents.find(e=>e.id===m.id);
+        if(isEntity){
+          await api(`/rest/v1/entities?id=eq.${m.id}`,'PATCH',{is_map:false});
+          const e = st.ents.find(e=>e.id===m.id);
+          if(e) e.is_map = false;
+        } else {
+          await api(`/rest/v1/maps?id=eq.${m.id}`,'DELETE');
+          st.maps = st.maps.filter(x=>x.id!==m.id);
+        }
+        st.mapid = null;
+        const img = $('mapimg');
+        if(img) img.removeAttribute('src');
+        const pins = $('pins');
+        if(pins) pins.innerHTML = '';
+        const t = $('mp-title');
+        if(t) t.textContent = 'Карта';
+        const d = $('mp-desc');
+        if(d) d.innerHTML = '';
+        const p = $('map-notes-panel');
+        if(p) p.classList.remove('on');
+        rMaps();
+        toast('Карта удалена');
+      } catch(e){
+        toast('Ошибка удаления: '+e.message, 1);
+      }
+    });
+  };
+
+  window.newMap = function(){
+    tab('world');
+    newArt();
+    setTimeout(()=>{
+      const cb = $('f-ismap');
+      if(cb) cb.checked = true;
+      const ft = $('f-title');
+      if(ft) ft.focus();
+    }, 150);
+  };
+
+  // --- 3. Правка кнопок в заголовке панели карт ---
+  function patchMapHeader(){
+    const header = document.querySelector('#v-maps .map-sidebar-left .map-panel-header');
+    if(!header) return;
+
+    const plusBtn = header.querySelector('button.p');
+    if(plusBtn && !plusBtn.dataset.patched){
+      plusBtn.dataset.patched = '1';
+      plusBtn.title = 'Создать новую карту';
+      plusBtn.onclick = function(e){
+        e.preventDefault();
+        window.newMap();
+      };
+    }
+
+    if(!document.getElementById('mp-del')){
+      const del = document.createElement('button');
+      del.id = 'mp-del';
+      del.className = 'd';
+      del.innerHTML = '🗑️';
+      del.title = 'Удалить текущую карту';
+      del.style.cssText = 'height:24px;padding:0 8px;font-size:12px;flex-shrink:0;line-height:1';
+      del.onclick = function(e){
+        e.preventDefault();
+        window.deleteMap();
+      };
+      if(plusBtn && plusBtn.parentNode){
+        plusBtn.parentNode.insertBefore(del, plusBtn.nextSibling);
+      } else {
+        header.appendChild(del);
+      }
+    }
+  }
+
+  // --- 4. Запуск ---
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', patchMapHeader);
+  } else {
+    patchMapHeader();
+  }
+  setTimeout(patchMapHeader, 300); // на всякий случай, если DOM ещё не устоялся
+})();
 </script></body></html>
